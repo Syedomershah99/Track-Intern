@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Summer 2026 Internships Tracker</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+        th { background-color: #f2f2f2; }
+        .applied { background-color: #d4edda; }
+        button { padding: 10px 20px; background-color: #007bff; color: white; border: none; cursor: pointer; }
+        button:hover { background-color: #0056b3; }
+        input[type="text"] { padding: 8px; width: 200px; }
+    </style>
+</head>
+<body>
+    <h1>Summer 2026 AI/ML Internships Tracker</h1>
+    <nav>
+        <a href="/">Home</a> | <a href="/analytics">Analytics</a>
+    </nav>
+    <form action="/search" method="get">
+        <input type="text" name="q" placeholder="Search jobs...">
+        <button type="submit">Search</button>
+    </form>
+    <button onclick="scrape()">Scrape for New Jobs</button>
+    <table>
+        <thead>
+            <tr>
+                <th>Company</th>
+                <th>Title</th>
+                <th>Application Link</th>
+                <th>Applied</th>
+                <th>Impact Score</th>
+                <th>Date Added</th>
+            </tr>
+        </thead>
+        <tbody id="jobsTable">
+            {% for job in jobs %}
+            <tr class="{% if job.Applied %}applied{% endif %}">
+                <td>{{ job.Company }}</td>
+                <td>{{ job.Title }}</td>
+                <td><a href="{{ job.Link }}" target="_blank">Apply</a></td>
+                <td><input type="checkbox" {% if job.Applied %}checked{% endif %}></td>
+                <td>{{ job.Score }}</td>
+                <td>{{ job.Date }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <script>
+        function scrape() {
+            fetch('/scrape', { method: 'POST' })
+                .then(response => response.json())
+                .then(data => {
+                    alert(data.message);
+                    location.reload();
+                });
+        }
+    </script>
+</body>
+</html>
